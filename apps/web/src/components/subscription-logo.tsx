@@ -19,15 +19,15 @@ interface SubscriptionLogoProps {
 const sizeClassNames = {
   xs: {
     tile: "h-6 w-6 rounded-md border text-[10px]",
-    image: "p-0.5",
+    image: "p-0.5 rounded",
   },
   sm: {
     tile: "h-10 w-10 rounded-xl border text-sm",
-    image: "p-1",
+    image: "p-0.5 rounded-lg",
   },
   md: {
     tile: "h-11 w-11 rounded-xl border text-base",
-    image: "p-1",
+    image: "p-0.5 rounded-lg",
   },
 } satisfies Record<NonNullable<SubscriptionLogoProps["size"]>, { tile: string; image: string }>;
 

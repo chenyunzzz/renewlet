@@ -11,7 +11,7 @@
  */
 
 import { Checkbox } from "@/components/ui/checkbox";
-import { memo, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
+import { memo, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
 import type { ConfigItem } from '@/types/config';
 import {
   DEFAULT_NOTIFICATION_REMINDER_DAYS,
@@ -123,6 +123,7 @@ type SubscriptionCardMetaItem = {
   tone: SubscriptionCardMetaTone;
   tabular?: boolean;
   truncate?: boolean;
+  pillStyle?: CSSProperties | undefined;
 };
 
 const metaToneClassNames = {
@@ -138,6 +139,25 @@ const cardStatusSurfaceClassNames = {
   cancelled: "sub-card-cancelled",
 } as const;
 
+function getRenewalCountdownStyle(daysUntilRenewal: number, effectiveStatus: string): CSSProperties | undefined {
+  if (effectiveStatus === "paused" || effectiveStatus === "cancelled") return undefined;
+  if (effectiveStatus === "expired") {
+    return {
+      backgroundImage: "linear-gradient(135deg, #f43f5e, #e11d48)",
+      boxShadow: "0 2px 10px -2px rgba(244, 63, 94, 0.45)",
+    };
+  }
+  const days = Math.max(0, daysUntilRenewal);
+  const progress = Math.min(1, Math.pow(Math.min(days, 360) / 360, 0.72));
+  const hueStart = Math.round(6 + progress * 142);
+  const hueEnd = Math.max(0, hueStart - 16);
+  const lightness = Math.round(47 - progress * 9);
+  return {
+    backgroundImage: `linear-gradient(135deg, hsl(${hueStart} 82% ${lightness}%), hsl(${hueEnd} 80% ${Math.max(32, lightness - 5)}%))`,
+    boxShadow: `0 2px 10px -3px hsla(${hueStart}, 84%, 46%, 0.45)`,
+  };
+}
+
 function SubscriptionCardMetaToken({ item }: { item: SubscriptionCardMetaItem }) {
   const isPrimaryDate = item.key === "start-date" || item.key === "billing-date";
   const isRelativeCountdown = item.key === "relative-billing";
@@ -148,16 +168,17 @@ function SubscriptionCardMetaToken({ item }: { item: SubscriptionCardMetaItem })
       className={cn(
         "inline-flex min-w-0 max-w-full items-center whitespace-nowrap text-xs",
         isPrimaryDate ? "gap-1" : "gap-1.5",
+        isRelativeCountdown && "ml-auto",
         item.tabular && "tabular-nums",
         metaToneClassNames[item.tone],
       )}
     >
       {item.icon}
       <span
+        style={item.pillStyle}
         className={cn(
           item.truncate ? "block max-w-24 truncate sm:max-w-32" : "whitespace-nowrap",
-          isRelativeCountdown && item.tone === "muted" && "sub-meta-countdown",
-          isRelativeCountdown && item.tone === "warning" && "font-semibold",
+          isRelativeCountdown && item.pillStyle && "sub-meta-countdown-pill",
         )}
       >
         {item.text}
@@ -171,7 +192,7 @@ function SubscriptionCardMetaFlow({ items }: { items: readonly SubscriptionCardM
   const secondaryItems = items.filter((item) => item.key !== "start-date" && item.key !== "billing-date");
 
   return (
-    <div data-testid="subscription-card-meta-flow" className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 sm:gap-x-4">
+    <div data-testid="subscription-card-meta-flow" className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 sm:gap-x-4">
       {dateItems.length > 0 ? (
         // 日期组使用紧凑间距且不为次要字段收缩，避免 Linux 字体较宽时把两项主日期拆行。
         <div
@@ -360,6 +381,7 @@ function SubscriptionCardComponent({
           icon: null,
           text: relativeBillingText,
           tone: billingStatusTone,
+          pillStyle: getRenewalCountdownStyle(daysUntilRenewal, effectiveStatus),
         }]
       : []),
   ];
@@ -397,8 +419,9 @@ function SubscriptionCardComponent({
       onKeyDown={handleSelectionKeyDown}
       onPointerEnter={() => onPrefetchDetails?.(subscription.id)}
       onFocusCapture={() => onPrefetchDetails?.(subscription.id)}
+      style={{ "--sub-cat-color": categoryColor } as CSSProperties}
       className={cn(
-        "group relative h-full overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-card transition-[border-color,box-shadow,background-color] duration-200 hover:bg-card-hover",
+        "group relative h-full overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-card transition-all duration-200 hover:bg-card-hover",
         !(selectionMode && selected) && cardStatusSurfaceClassNames[effectiveStatus],
         onViewDetails && "cursor-pointer",
         selectionMode && "cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-card-focus",
@@ -450,7 +473,7 @@ function SubscriptionCardComponent({
                 as="h3"
                 text={subscription.name}
                 lines={2}
-                className="min-w-0 text-[15px] font-semibold tracking-tight text-foreground"
+                className="min-w-0 font-semibold tracking-tight text-foreground"
               />
             </div>
 
@@ -458,10 +481,10 @@ function SubscriptionCardComponent({
               "min-w-0 max-w-32 shrink-0 text-right sm:max-w-36",
               (effectiveStatus === "paused" || effectiveStatus === "cancelled") && !(selectionMode && selected) && "sub-card-inactive-dim",
             )}>
-              <p className="truncate text-[17px] font-semibold leading-tight tracking-tight tabular-nums text-foreground">
+              <p className="truncate text-lg font-semibold leading-tight tracking-tight tabular-nums text-foreground">
                 {formatCurrency(subscription.price, subscription.currency)}
               </p>
-              <p className="mt-0.5 text-[11px] font-medium text-card-caption">
+              <p className="mt-0.5 text-xs font-medium text-card-caption">
                 {billingCycleLabel}
               </p>
               {priceReferenceLabel ? (
@@ -576,7 +599,7 @@ function SubscriptionCardComponent({
               <Badge
                 data-testid="subscription-card-badge-category"
                 variant="outline"
-                className="sub-cat-pill h-6 max-w-full shrink-0 gap-1.5 overflow-hidden whitespace-nowrap px-2 py-0.5 text-[11px] leading-none sm:px-2.5"
+                className="sub-cat-pill h-6 max-w-full shrink-0 gap-1.5 overflow-hidden whitespace-nowrap px-2 py-0.5 text-xs leading-none sm:px-2.5"
               >
                 <span
                   className="h-1.5 w-1.5 shrink-0 rounded-full"
@@ -591,12 +614,12 @@ function SubscriptionCardComponent({
               <Badge
                 data-testid="subscription-card-badge-renewal"
                 variant="outline"
-                className="sub-renewal-pill h-6 shrink-0 whitespace-nowrap px-2 py-0.5 text-[11px] leading-none sm:px-2.5"
+                className="sub-renewal-pill h-6 shrink-0 whitespace-nowrap px-2 py-0.5 text-xs leading-none sm:px-2.5"
               >
                 {renewalBadgeLabel}
               </Badge>
               {selectionMode ? (
-                <Badge variant={subscription.publicHidden ? "secondary" : "outline"} className="h-6 shrink-0 gap-1 whitespace-nowrap px-2 py-0.5 text-[11px] leading-none sm:px-2.5">
+                <Badge variant={subscription.publicHidden ? "secondary" : "outline"} className="h-6 shrink-0 gap-1 whitespace-nowrap px-2 py-0.5 text-xs leading-none sm:px-2.5">
                   {subscription.publicHidden ? <EyeOff className="h-3 w-3" aria-hidden="true" /> : <Eye className="h-3 w-3" aria-hidden="true" />}
                   {subscription.publicHidden ? t("subscription.publicVisibilityHidden") : t("subscription.publicVisibilityVisible")}
                 </Badge>

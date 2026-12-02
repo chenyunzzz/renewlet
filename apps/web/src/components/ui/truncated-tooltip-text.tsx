@@ -20,6 +20,7 @@ export type TruncatedTooltipTextProps = {
   side?: TooltipContentProps["side"];
   align?: TooltipContentProps["align"];
   disabled?: boolean;
+  lines?: 1 | 2;
 };
 
 function isTextOverflowing(node: HTMLElement) {
@@ -34,6 +35,7 @@ export function TruncatedTooltipText({
   side = "top",
   align = "center",
   disabled = false,
+  lines = 1,
 }: TruncatedTooltipTextProps) {
   const nodeRef = React.useRef<HTMLElement | null>(null);
   const [open, setOpen] = React.useState(false);
@@ -63,7 +65,11 @@ export function TruncatedTooltipText({
 
   const element = React.createElement(as, {
     ref: setNodeRef,
-    className: cn("block max-w-full truncate", className),
+    className: cn(
+      "block max-w-full",
+      lines === 2 ? "line-clamp-2 whitespace-normal break-words leading-snug" : "truncate",
+      className,
+    ),
     "data-slot": "truncated-tooltip-text",
   }, text);
 

@@ -634,10 +634,10 @@ describe("SubscriptionCard", () => {
     const expiredDateText = screen.getByText("已过期 3 天");
     const card = statusBadge?.closest(".group");
 
-    expect(statusBadge).toHaveClass("bg-muted", "text-secondary-foreground", "border-border");
+    expect(statusBadge).toHaveClass("sub-badge-expired");
     expect(expiredDateText.closest("div")).toHaveClass("text-card-caption");
-    expect(card).toHaveClass("border-border", "bg-card", "hover:bg-card-hover");
-    expect(card).not.toHaveClass("border-destructive/40");
+    expect(card).toHaveClass("sub-card-expired", "bg-card", "hover:bg-card-hover");
+    expect(card).not.toHaveClass("sub-card-soon");
     expectMetaFlowItemsInOrder("开始: 2026/5/15", "到期: 2026/5/15", "已过期 3 天");
   });
 
@@ -653,7 +653,7 @@ describe("SubscriptionCard", () => {
       const card = screen.getByTestId("subscription-card");
       expect(card).toHaveAttribute("aria-checked", "true");
       expect(card).toHaveClass("border-primary", "bg-card-selected", "hover:bg-card-selected");
-      expect(card).not.toHaveClass("border-warning/40");
+      expect(card).not.toHaveClass("sub-card-soon");
       expect(within(card).getByRole("button", { name: "更多操作" })).toBeEnabled();
     },
   );
@@ -668,12 +668,12 @@ describe("SubscriptionCard", () => {
     expect(within(metaFlow).queryByText("已过期 6 天")).not.toBeInTheDocument();
   });
 
-  it("keeps future inactive subscriptions neutral instead of applying renewal warning", () => {
+  it("keeps future inactive subscriptions styled as paused instead of applying renewal warning", () => {
     renderSubscriptionCard({ status: "paused", nextBillingDate: assertDateOnly("2026-05-20") });
 
     const card = screen.getByTestId("subscription-card");
-    expect(card).toHaveClass("border-border", "bg-card", "hover:bg-card-hover");
-    expect(card).not.toHaveClass("border-warning/40");
+    expect(card).toHaveClass("sub-card-paused", "bg-card", "hover:bg-card-hover");
+    expect(card).not.toHaveClass("sub-card-soon");
     expect(screen.queryByText("2 天后续费")).not.toBeInTheDocument();
   });
 

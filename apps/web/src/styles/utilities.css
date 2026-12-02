@@ -687,4 +687,86 @@
     display: none;
   }
 
+  .sub-badge-dot {
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 9999px;
+    background-color: currentColor;
+  }
+
+  .sub-badge-active {
+    border-color: rgba(16, 185, 129, 0.45);
+    background-color: rgba(16, 185, 129, 0.14);
+    color: #047857;
+    font-weight: 500;
+  }
+  .sub-badge-paused {
+    border-color: rgba(245, 158, 11, 0.5);
+    background-color: rgba(245, 158, 11, 0.16);
+    color: #b45309;
+    font-weight: 500;
+  }
+  .sub-badge-trial {
+    border-color: rgba(139, 92, 246, 0.45);
+    background-color: rgba(139, 92, 246, 0.14);
+    color: #6d28d9;
+    font-weight: 500;
+  }
+  .sub-badge-expired {
+    border-color: rgba(244, 63, 94, 0.45);
+    background-color: rgba(244, 63, 94, 0.14);
+    color: #be123c;
+    font-weight: 500;
+  }
+  .sub-badge-cancelled {
+    border-color: rgba(148, 163, 184, 0.5);
+    background-color: rgba(148, 163, 184, 0.16);
+    color: #475569;
+    font-weight: 500;
+  }
+
+  .dark .sub-badge-active { color: #6ee7b7; background-color: rgba(16, 185, 129, 0.2); }
+  .dark .sub-badge-paused { color: #fcd34d; background-color: rgba(245, 158, 11, 0.2); }
+  .dark .sub-badge-trial { color: #c4b5fd; background-color: rgba(139, 92, 246, 0.2); }
+  .dark .sub-badge-expired { color: #fda4af; background-color: rgba(244, 63, 94, 0.2); }
+  .dark .sub-badge-cancelled { color: #94a3b8; background-color: rgba(148, 163, 184, 0.18); }
+
+  .sub-card-active {
+    border-color: rgba(16, 185, 129, 0.28);
+    border-left: 4px solid #10b981;
+    background-image: linear-gradient(135deg, rgba(16, 185, 129, 0.05), transparent 55%);
+  }
+  .sub-card-active:hover { border-color: rgba(16, 185, 129, 0.5); border-left-color: #10b981; }
+
+  .sub-card-trial {
+    border-color: rgba(139, 92, 246, 0.32);
+    border-left: 4px solid #8b5cf6;
+    background-image: linear-gradient(135deg, rgba(139, 92, 246, 0.055), transparent 55%);
+  }
+  .sub-card-trial:hover { border-color: rgba(139, 92, 246, 0.52); border-left-color: #8b5cf6; }
+
+  .sub-card-paused {
+    border-style: dashed;
+    border-color: rgba(245, 158, 11, 0.48);
+    border-left: 4px solid #f59e0b;
+    background-image: linear-gradient(135deg, rgba(245, 158, 11, 0.065), transparent 60%);
+  }
+  .sub-card-paused:hover { border-color: rgba(245, 158, 11, 0.7); border-left-color: #f59e0b; }
+
+  .sub-card-expired {
+    border-color: rgba(244, 63, 94, 0.42);
+    border-left: 4px solid #f43f5e;
+    background-image: linear-gradient(135deg, rgba(244, 63, 94, 0.055), transparent 55%);
+  }
+  .sub-card-expired:hover { border-color: rgba(244, 63, 94, 0.65); border-left-color: #f43f5e; }
+
+  .sub-card-cancelled {
+    border-color: rgba(148, 163, 184, 0.45);
+    border-left: 4px solid #94a3b8;
+    background-color: hsl(var(--muted) / 0.4);
+  }
+
+  .sub-card-soon {
+    box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.4), var(--app-shadow-card);
+  }
 }

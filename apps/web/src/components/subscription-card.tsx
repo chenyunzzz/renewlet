@@ -131,6 +131,14 @@ const metaToneClassNames = {
   warning: "text-warning-ink",
 } satisfies Record<SubscriptionCardMetaTone, string>;
 
+const cardStatusSurfaceClassNames = {
+  active: "sub-card-active",
+  trial: "sub-card-trial",
+  paused: "sub-card-paused",
+  expired: "sub-card-expired",
+  cancelled: "sub-card-cancelled",
+} as const;
+
 function SubscriptionCardMetaToken({ item }: { item: SubscriptionCardMetaItem }) {
   const isPrimaryDate = item.key === "start-date" || item.key === "billing-date";
 
@@ -383,9 +391,10 @@ function SubscriptionCardComponent({
       onFocusCapture={() => onPrefetchDetails?.(subscription.id)}
       className={cn(
         "group relative h-full overflow-hidden rounded-xl border border-border bg-card p-5 shadow-card transition-colors hover:bg-card-hover",
+        !(selectionMode && selected) && cardStatusSurfaceClassNames[effectiveStatus],
         onViewDetails && "cursor-pointer",
         selectionMode && "cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-card-focus",
-        (isRenewingSoon || isTrialEndingSoon) && "border-warning/40",
+        !(selectionMode && selected) && (isRenewingSoon || isTrialEndingSoon) && "sub-card-soon",
         // 临期与选择可同时成立，选中卡面优先，日期和徽标继续表达业务状态。
         selectionMode && selected && "border-primary bg-card-selected ring-1 ring-primary/40 hover:bg-card-selected",
       )}
@@ -423,6 +432,7 @@ function SubscriptionCardComponent({
               <TruncatedTooltipText
                 as="h3"
                 text={subscription.name}
+                lines={2}
                 className="min-w-0 font-semibold text-foreground"
               />
             </div>

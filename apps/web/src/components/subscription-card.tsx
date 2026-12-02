@@ -151,10 +151,10 @@ function getRenewalCountdownStyle(daysUntilRenewal: number, effectiveStatus: str
   const progress = Math.min(1, Math.pow(Math.min(days, 360) / 360, 0.72));
   const hueStart = Math.round(6 + progress * 142);
   const hueEnd = Math.max(0, hueStart - 16);
-  const lightness = Math.round(47 - progress * 9);
+  const lightness = Math.round(39 - progress * 5);
   return {
-    backgroundImage: `linear-gradient(135deg, hsl(${hueStart} 82% ${lightness}%), hsl(${hueEnd} 80% ${Math.max(32, lightness - 5)}%))`,
-    boxShadow: `0 2px 10px -3px hsla(${hueStart}, 84%, 46%, 0.45)`,
+    backgroundImage: `linear-gradient(135deg, hsl(${hueStart} 82% ${lightness}%), hsl(${hueEnd} 80% ${Math.max(28, lightness - 5)}%))`,
+    boxShadow: `0 2px 10px -3px hsla(${hueStart}, 84%, 42%, 0.45)`,
   };
 }
 
@@ -458,7 +458,7 @@ function SubscriptionCardComponent({
         />
 
         <div className="min-w-0 flex-1 grid gap-3">
-          <div className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-start gap-x-2 gap-y-2.5">
+          <div className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-start gap-x-3 gap-y-2.5">
             <div className={cn(
               "flex min-w-0 items-start gap-1.5",
               (effectiveStatus === "paused" || effectiveStatus === "cancelled") && !(selectionMode && selected) && "sub-card-inactive-dim",

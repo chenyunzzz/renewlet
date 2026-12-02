@@ -22,7 +22,7 @@ export function SubscriptionStatusBadge({ status, className }: SubscriptionStatu
   return (
     <Badge
       variant="outline"
-      className={cn("shrink-0 gap-1.5 whitespace-nowrap text-xs", subscriptionStatusBadgeClassNames[status], className)}
+      className={cn("h-6 shrink-0 gap-1.5 whitespace-nowrap px-2 py-0.5 text-[11px] leading-none", subscriptionStatusBadgeClassNames[status], className)}
     >
       <span className="sub-badge-dot shrink-0" aria-hidden="true" />
       {label(STATUS_LABELS[status])}

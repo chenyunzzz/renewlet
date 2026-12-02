@@ -695,78 +695,137 @@
   }
 
   .sub-badge-active {
-    border-color: rgba(16, 185, 129, 0.45);
-    background-color: rgba(16, 185, 129, 0.14);
+    border-color: rgba(16, 185, 129, 0.28);
+    background-color: #ecfdf5;
     color: #047857;
     font-weight: 500;
   }
   .sub-badge-paused {
-    border-color: rgba(245, 158, 11, 0.5);
-    background-color: rgba(245, 158, 11, 0.16);
+    border-color: rgba(245, 158, 11, 0.35);
+    background-color: #fffbeb;
     color: #b45309;
     font-weight: 500;
   }
   .sub-badge-trial {
-    border-color: rgba(139, 92, 246, 0.45);
-    background-color: rgba(139, 92, 246, 0.14);
+    border-color: rgba(124, 58, 237, 0.28);
+    background-color: #f5f3ff;
     color: #6d28d9;
     font-weight: 500;
   }
   .sub-badge-expired {
-    border-color: rgba(244, 63, 94, 0.45);
-    background-color: rgba(244, 63, 94, 0.14);
+    border-color: rgba(244, 63, 94, 0.3);
+    background-color: #fff1f2;
     color: #be123c;
     font-weight: 500;
   }
   .sub-badge-cancelled {
-    border-color: rgba(148, 163, 184, 0.5);
-    background-color: rgba(148, 163, 184, 0.16);
+    border-color: rgba(148, 163, 184, 0.32);
+    background-color: #f1f5f9;
     color: #475569;
     font-weight: 500;
   }
 
-  .dark .sub-badge-active { color: #6ee7b7; background-color: rgba(16, 185, 129, 0.2); }
-  .dark .sub-badge-paused { color: #fcd34d; background-color: rgba(245, 158, 11, 0.2); }
-  .dark .sub-badge-trial { color: #c4b5fd; background-color: rgba(139, 92, 246, 0.2); }
-  .dark .sub-badge-expired { color: #fda4af; background-color: rgba(244, 63, 94, 0.2); }
-  .dark .sub-badge-cancelled { color: #94a3b8; background-color: rgba(148, 163, 184, 0.18); }
+  .dark .sub-badge-active { border-color: rgba(52, 211, 153, 0.25); color: #6ee7b7; background-color: rgba(16, 185, 129, 0.16); }
+  .dark .sub-badge-paused { border-color: rgba(251, 191, 36, 0.28); color: #fcd34d; background-color: rgba(245, 158, 11, 0.16); }
+  .dark .sub-badge-trial { border-color: rgba(167, 139, 250, 0.28); color: #c4b5fd; background-color: rgba(139, 92, 246, 0.16); }
+  .dark .sub-badge-expired { border-color: rgba(251, 113, 133, 0.3); color: #fda4af; background-color: rgba(244, 63, 94, 0.16); }
+  .dark .sub-badge-cancelled { border-color: rgba(148, 163, 184, 0.25); color: #94a3b8; background-color: rgba(148, 163, 184, 0.14); }
+
+  .sub-cat-pill {
+    border-color: rgba(15, 23, 42, 0.08);
+    background-color: #f8fafc;
+    color: #334155;
+    font-weight: 500;
+  }
+  .dark .sub-cat-pill {
+    border-color: rgba(255, 255, 255, 0.1);
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #cbd5e1;
+  }
+
+  .sub-renewal-pill {
+    border-color: transparent;
+    background-color: rgba(15, 23, 42, 0.045);
+    color: #64748b;
+    font-weight: 400;
+  }
+  .dark .sub-renewal-pill {
+    border-color: transparent;
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #94a3b8;
+  }
 
   .sub-card-active {
-    border-color: rgba(16, 185, 129, 0.28);
-    border-left: 4px solid #10b981;
-    background-image: linear-gradient(135deg, rgba(16, 185, 129, 0.05), transparent 55%);
+    border-color: rgba(15, 23, 42, 0.08);
   }
-  .sub-card-active:hover { border-color: rgba(16, 185, 129, 0.5); border-left-color: #10b981; }
+  .sub-card-active:hover {
+    border-color: rgba(15, 23, 42, 0.16);
+    box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.09), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  }
+  .dark .sub-card-active { border-color: rgba(255, 255, 255, 0.08); }
+  .dark .sub-card-active:hover {
+    border-color: rgba(255, 255, 255, 0.16);
+    box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.55);
+  }
 
   .sub-card-trial {
-    border-color: rgba(139, 92, 246, 0.32);
-    border-left: 4px solid #8b5cf6;
-    background-image: linear-gradient(135deg, rgba(139, 92, 246, 0.055), transparent 55%);
+    border-color: rgba(124, 58, 237, 0.18);
   }
-  .sub-card-trial:hover { border-color: rgba(139, 92, 246, 0.52); border-left-color: #8b5cf6; }
+  .sub-card-trial:hover {
+    border-color: rgba(124, 58, 237, 0.34);
+    box-shadow: 0 10px 24px -8px rgba(124, 58, 237, 0.12), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  }
 
   .sub-card-paused {
-    border-style: dashed;
-    border-color: rgba(245, 158, 11, 0.48);
-    border-left: 4px solid #f59e0b;
-    background-image: linear-gradient(135deg, rgba(245, 158, 11, 0.065), transparent 60%);
+    border-color: rgba(148, 163, 184, 0.24);
+    background-color: #f8fafc;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.025);
   }
-  .sub-card-paused:hover { border-color: rgba(245, 158, 11, 0.7); border-left-color: #f59e0b; }
+  .sub-card-paused:hover {
+    border-color: rgba(148, 163, 184, 0.4);
+    background-color: #ffffff;
+    box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.07);
+  }
+  .dark .sub-card-paused {
+    border-color: rgba(255, 255, 255, 0.07);
+    background-color: hsl(220 18% 8%);
+  }
+  .dark .sub-card-paused:hover {
+    border-color: rgba(255, 255, 255, 0.14);
+    background-color: hsl(var(--card));
+  }
 
   .sub-card-expired {
-    border-color: rgba(244, 63, 94, 0.42);
-    border-left: 4px solid #f43f5e;
-    background-image: linear-gradient(135deg, rgba(244, 63, 94, 0.055), transparent 55%);
+    border-color: rgba(244, 63, 94, 0.28);
   }
-  .sub-card-expired:hover { border-color: rgba(244, 63, 94, 0.65); border-left-color: #f43f5e; }
+  .sub-card-expired:hover {
+    border-color: rgba(244, 63, 94, 0.48);
+    box-shadow: 0 10px 24px -8px rgba(244, 63, 94, 0.12);
+  }
 
   .sub-card-cancelled {
-    border-color: rgba(148, 163, 184, 0.45);
-    border-left: 4px solid #94a3b8;
-    background-color: hsl(var(--muted) / 0.4);
+    border-color: rgba(148, 163, 184, 0.22);
+    background-color: #f8fafc;
+  }
+  .dark .sub-card-cancelled {
+    border-color: rgba(255, 255, 255, 0.06);
+    background-color: hsl(220 18% 7.5%);
   }
 
   .sub-card-soon {
-    box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.4), var(--app-shadow-card);
+    border-color: rgba(245, 158, 11, 0.38);
+    box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.2), var(--app-shadow-card);
+  }
+
+  .sub-card-inactive-dim {
+    opacity: 0.72;
+  }
+
+  .sub-meta-countdown {
+    color: #334155;
+    font-weight: 500;
+  }
+  .dark .sub-meta-countdown {
+    color: #e2e8f0;
   }
 }

@@ -21,7 +21,6 @@ import {
 } from '@/types/subscription';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
-import { categoryBadgeStyle } from '@/lib/color';
 import { Wallet, Calendar, MoreHorizontal, CalendarClock, Bell, CreditCard, CalendarPlus, Copy, Eye, EyeOff, Gauge, Pause, Play, Pencil, Pin, PinOff, RotateCw, Trash2 } from 'lucide-react';
 import {
   daysBetweenDateOnly,
@@ -141,6 +140,7 @@ const cardStatusSurfaceClassNames = {
 
 function SubscriptionCardMetaToken({ item }: { item: SubscriptionCardMetaItem }) {
   const isPrimaryDate = item.key === "start-date" || item.key === "billing-date";
+  const isRelativeCountdown = item.key === "relative-billing";
 
   return (
     <div
@@ -153,7 +153,15 @@ function SubscriptionCardMetaToken({ item }: { item: SubscriptionCardMetaItem })
       )}
     >
       {item.icon}
-      <span className={cn(item.truncate ? "block max-w-24 truncate sm:max-w-32" : "whitespace-nowrap")}>{item.text}</span>
+      <span
+        className={cn(
+          item.truncate ? "block max-w-24 truncate sm:max-w-32" : "whitespace-nowrap",
+          isRelativeCountdown && item.tone === "muted" && "sub-meta-countdown",
+          isRelativeCountdown && item.tone === "warning" && "font-semibold",
+        )}
+      >
+        {item.text}
+      </span>
     </div>
   );
 }
@@ -390,7 +398,7 @@ function SubscriptionCardComponent({
       onPointerEnter={() => onPrefetchDetails?.(subscription.id)}
       onFocusCapture={() => onPrefetchDetails?.(subscription.id)}
       className={cn(
-        "group relative h-full overflow-hidden rounded-xl border border-border bg-card p-5 shadow-card transition-colors hover:bg-card-hover",
+        "group relative h-full overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-card transition-[border-color,box-shadow,background-color] duration-200 hover:bg-card-hover",
         !(selectionMode && selected) && cardStatusSurfaceClassNames[effectiveStatus],
         onViewDetails && "cursor-pointer",
         selectionMode && "cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-card-focus",
@@ -418,14 +426,23 @@ function SubscriptionCardComponent({
         />
       ) : null}
       <div className={cn("relative z-10 flex items-start gap-4", onViewDetails && !selectionMode && "pointer-events-none")}>
-        <SubscriptionLogo name={subscription.name} logo={subscription.logo} fallbackColor={categoryColor} size="md" />
+        <SubscriptionLogo
+          name={subscription.name}
+          logo={subscription.logo}
+          fallbackColor={categoryColor}
+          size="md"
+          className={cn((effectiveStatus === "paused" || effectiveStatus === "cancelled") && !(selectionMode && selected) && "sub-card-inactive-dim")}
+        />
 
         <div className="min-w-0 flex-1 grid gap-3">
-          <div className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-start gap-x-3 gap-y-2">
-            <div className="flex min-w-0 items-center gap-1.5">
+          <div className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-start gap-x-2 gap-y-2.5">
+            <div className={cn(
+              "flex min-w-0 items-start gap-1.5",
+              (effectiveStatus === "paused" || effectiveStatus === "cancelled") && !(selectionMode && selected) && "sub-card-inactive-dim",
+            )}>
               {subscription.pinned ? (
                 <>
-                  <Pin className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" data-testid="subscription-pinned-title-icon" />
+                  <Pin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" data-testid="subscription-pinned-title-icon" />
                   <span className="sr-only">{t("subscription.pin")}</span>
                 </>
               ) : null}
@@ -433,15 +450,18 @@ function SubscriptionCardComponent({
                 as="h3"
                 text={subscription.name}
                 lines={2}
-                className="min-w-0 font-semibold text-foreground"
+                className="min-w-0 text-[15px] font-semibold tracking-tight text-foreground"
               />
             </div>
 
-            <div className="min-w-0 max-w-35 shrink-0 text-right sm:max-w-40">
-              <p className="truncate text-xl font-bold text-foreground">
+            <div className={cn(
+              "min-w-0 max-w-32 shrink-0 text-right sm:max-w-36",
+              (effectiveStatus === "paused" || effectiveStatus === "cancelled") && !(selectionMode && selected) && "sub-card-inactive-dim",
+            )}>
+              <p className="truncate text-[17px] font-semibold leading-tight tracking-tight tabular-nums text-foreground">
                 {formatCurrency(subscription.price, subscription.currency)}
               </p>
-              <p className="text-xs text-card-caption">
+              <p className="mt-0.5 text-[11px] font-medium text-card-caption">
                 {billingCycleLabel}
               </p>
               {priceReferenceLabel ? (
@@ -556,9 +576,13 @@ function SubscriptionCardComponent({
               <Badge
                 data-testid="subscription-card-badge-category"
                 variant="outline"
-                className="max-w-full shrink-0 overflow-hidden whitespace-nowrap px-2 text-xs sm:px-2.5"
-                style={categoryBadgeStyle(categoryColor)}
+                className="sub-cat-pill h-6 max-w-full shrink-0 gap-1.5 overflow-hidden whitespace-nowrap px-2 py-0.5 text-[11px] leading-none sm:px-2.5"
               >
+                <span
+                  className="h-1.5 w-1.5 shrink-0 rounded-full"
+                  style={{ backgroundColor: categoryColor }}
+                  aria-hidden="true"
+                />
                 <TruncatedTooltipText text={categoryLabel} className="block max-w-full" />
               </Badge>
               <span data-testid="subscription-card-badge-status" className="inline-flex shrink-0">
@@ -566,13 +590,13 @@ function SubscriptionCardComponent({
               </span>
               <Badge
                 data-testid="subscription-card-badge-renewal"
-                variant={isBuyout || isFixedTermOneTime ? "secondary" : subscription.autoRenew ? "outline" : "secondary"}
-                className="shrink-0 whitespace-nowrap px-2 text-xs sm:px-2.5"
+                variant="outline"
+                className="sub-renewal-pill h-6 shrink-0 whitespace-nowrap px-2 py-0.5 text-[11px] leading-none sm:px-2.5"
               >
                 {renewalBadgeLabel}
               </Badge>
               {selectionMode ? (
-                <Badge variant={subscription.publicHidden ? "secondary" : "outline"} className="shrink-0 gap-1 whitespace-nowrap px-2 text-xs sm:px-2.5">
+                <Badge variant={subscription.publicHidden ? "secondary" : "outline"} className="h-6 shrink-0 gap-1 whitespace-nowrap px-2 py-0.5 text-[11px] leading-none sm:px-2.5">
                   {subscription.publicHidden ? <EyeOff className="h-3 w-3" aria-hidden="true" /> : <Eye className="h-3 w-3" aria-hidden="true" />}
                   {subscription.publicHidden ? t("subscription.publicVisibilityHidden") : t("subscription.publicVisibilityVisible")}
                 </Badge>
@@ -580,7 +604,10 @@ function SubscriptionCardComponent({
             </div>
           </div>
 
-          <div className="grid min-w-0 gap-y-1.5 text-sm">
+          <div className={cn(
+            "grid min-w-0 gap-y-1.5 border-t border-border/60 pt-3 text-sm",
+            (effectiveStatus === "paused" || effectiveStatus === "cancelled") && !(selectionMode && selected) && "sub-card-inactive-dim",
+          )}>
             <SubscriptionCardMetaFlow items={metaItems} />
 
             {viewMode === 'list' && !isBuyout && (

@@ -22,11 +22,11 @@ const sizeClassNames = {
     image: "p-0.5",
   },
   sm: {
-    tile: "h-10 w-10 rounded-lg border text-sm",
+    tile: "h-10 w-10 rounded-xl border text-sm",
     image: "p-1",
   },
   md: {
-    tile: "h-12 w-12 rounded-lg border text-lg",
+    tile: "h-11 w-11 rounded-xl border text-base",
     image: "p-1",
   },
 } satisfies Record<NonNullable<SubscriptionLogoProps["size"]>, { tile: string; image: string }>;
